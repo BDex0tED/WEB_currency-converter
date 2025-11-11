@@ -1,0 +1,179 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+}
+
+.converter-wrapper {
+    background-color: #4C1D4C;
+    color: white;
+    padding: 2rem 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 450px;
+}
+
+.converter-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.converter-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 2px;
+    background-color: white;
+}
+
+.converter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.converter-form label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.amount-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+}
+
+.converter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.currency-group {
+    flex-basis: 42%;
+}
+
+.select-container {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 8px;
+    padding: 0.75rem;
+}
+
+.select-container img {
+    width: 30px;
+    height: auto;
+    margin-right: 0.75rem;
+}
+
+.select-container select {
+    width: 100%;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #333;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1em;
+    padding-right: 1.5rem;
+}
+
+.swap-btn {
+    flex-shrink: 0;
+    background-color: white;
+    color: #4C1D4C;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.swap-btn:hover {
+    transform: scale(1.05);
+}
+
+.exchange-rate-display {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-top: 0.5rem;
+}
+
+.get-rate-btn {
+    width: 100%;
+    background-color: #E6C994;
+    color: #333;
+    border: none;
+    border-radius: 8px;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.get-rate-btn:hover {
+    background-color: #d1b584;
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 1rem;
+    }
+    .converter-wrapper {
+        padding: 2rem 1.5rem;
+    }
+    .converter-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .converter-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    .currency-group {
+        flex-basis: auto; 
+    }
+    .swap-btn {
+        align-self: center;
+        transform: rotate(90deg);
+    }
+}

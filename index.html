@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CURRENCY CONVERTER</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="converter-wrapper">
+        <h1 class="converter-title">CURRENCY CONVERTER</h1>
+        
+        <form class="converter-form">
+            <div class="amount-group">
+                <label for="amount">ENTER AMOUNT</label>
+                <input type="number" id="amount" value="1" min="0" step="1">
+            </div>
+
+            <div class="converter-row">
+                <div class="currency-group from">
+                    <label>FROM</label>
+                    <div class="select-container">
+                        <img id="from-flag" src="https://flagcdn.com/w40/kg.png" alt="Kyrgyzstan flag">
+                        <select id="from-currency">
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                            <option value="KGS" selected>KGS</option>
+                            <option value="JPY">JPY</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="button" class="swap-btn" id="swap-btn">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                </button>
+
+                <div class="currency-group to">
+                    <label>TO</label>
+                    <div class="select-container">
+                        <img id="to-flag" src="https://flagcdn.com/w40/us.png" alt="USA flag">
+                        <select id="to-currency">
+                            <option value="USD" selected>USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                            <option value="KGS">KGS</option>
+                            <option value="JPY">JPY</option>
+
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <p class="exchange-rate-display" id="exchange-rate"></p>
+
+            <button type="submit" class="get-rate-btn">SUBMIT</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
