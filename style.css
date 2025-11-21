@@ -5,175 +5,305 @@
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Inter', sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background-color: #f0f0f0;
+    background-color: #fff;
+    /* Добавляем отступ, чтобы на мобильных карточка не прилипала к краям экрана */
+    padding: 20px; 
 }
 
 .converter-wrapper {
-    background-color: #4C1D4C;
+    background-color: #430A5D;
     color: white;
-    padding: 2rem 2.5rem;
-    border-radius: 15px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    padding: 2.5rem 3rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
     width: 100%;
-    max-width: 450px;
+    max-width: 611px;
+    height: 575px; /* Фиксированная высота для ПК */
+    
+    /* Растягиваем контент внутри */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
+/* ЗАГОЛОВОК */
 .converter-title {
-    font-size: 1.75rem;
-    font-weight: 600;
+    font-size: 48px;
+    font-weight: 700;
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
     position: relative;
-    padding-bottom: 0.5rem;
+    padding-bottom: 15px;
+    line-height: 1.1;
 }
 
 .converter-title::after {
     content: '';
     position: absolute;
     bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
     width: 100%;
     height: 2px;
-    background-color: white;
+    background-color: rgba(255, 255, 255, 0.8);
 }
 
 .converter-form {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    justify-content: space-evenly;
+    flex-grow: 1;
+    padding-top: 10px;
 }
 
-.converter-form label {
+label {
     display: block;
-    font-size: 0.9rem;
-    font-weight: 500;
-    margin-bottom: 0.5rem;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
+/* ПОЛЕ ВВОДА СУММЫ */
 .amount-group input {
     width: 100%;
-    padding: 0.75rem 1rem;
-    font-size: 1.1rem;
+    height: 50px;
+    padding: 0 1rem;
+    font-size: 1.2rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
     border: none;
     border-radius: 8px;
     outline: none;
 }
 
+/* РЯД С ВАЛЮТАМИ */
 .converter-row {
     display: flex;
+    align-items: flex-start; /* Выравнивание по верху */
     justify-content: space-between;
-    align-items: flex-end;
-    gap: 1rem;
+    align-items: center;
+    gap: 15px;
 }
 
-.currency-group {
-    flex-basis: 42%;
+.currency-box {
+    flex: 1;
 }
 
+/* КОНТЕЙНЕР SELECT */
 .select-container {
     display: flex;
     align-items: center;
     background-color: white;
     border-radius: 8px;
-    padding: 0.75rem;
-}
-
-.select-container img {
-    width: 30px;
-    height: auto;
-    margin-right: 0.75rem;
+    height: 48px;
+    padding: 0 10px;
+    position: relative;
 }
 
 .select-container select {
     width: 100%;
+    height: 100%;
     border: none;
     outline: none;
     background-color: transparent;
-    font-size: 1rem;
-    font-weight: 500;
-    color: #333;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
     appearance: none;
     -webkit-appearance: none;
-    -moz-appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right 0.5rem center;
-    background-size: 1em;
-    padding-right: 1.5rem;
+    z-index: 2;
+    padding-right: 35px;
+}
+
+/* СТРЕЛКА */
+.custom-arrow {
+    position: absolute;
+    right: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.custom-arrow img {
+    width: 100%;
+    display: block;
+}
+
+/* ФЛАГ */
+.flag-container {
+    flex-shrink: 0;
+    width: 32px;
+    margin-left: 8px;
+    display: flex;
+    align-items: center;
+    z-index: 3;
+}
+
+.flag-container img {
+    width: 100%;
+    border-radius: 2px;
+    border: 1px solid #eee;
+}
+
+/* КНОПКА СВАПА */
+.swap-container {
+    /* Отступ сверху, чтобы выровнять с полями ввода (высота Label + margin) */
+    margin-top: 26px; 
 }
 
 .swap-btn {
-    flex-shrink: 0;
+    width: 70px;
+    height: 70px;
     background-color: white;
-    color: #4C1D4C;
     border: none;
-    border-radius: 8px;
-    font-size: 1.1rem;
-    width: 50px;
-    height: 50px;
+    border-radius: 12px;
     cursor: pointer;
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.2s;
+}
+
+.swap-btn img {
+    width: 30px;
+    height: auto;
 }
 
 .swap-btn:hover {
     transform: scale(1.05);
 }
 
+/* РЕЗУЛЬТАТ */
 .exchange-rate-display {
-    text-align: center;
-    font-size: 1rem;
-    font-weight: 500;
-    margin-top: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 5px;
 }
 
+/* ГЛАВНАЯ КНОПКА */
 .get-rate-btn {
     width: 100%;
-    background-color: #E6C994;
-    color: #333;
+    height: 60px;
+    background-color: #EEE4B1;
+    color: #481E14;
     border: none;
     border-radius: 8px;
-    padding: 1rem;
-    font-size: 1rem;
-    font-weight: 700;
-    text-transform: uppercase;
+    font-size: 1.1rem;
+    font-weight: 800;
+    font-family: 'Inter', sans-serif;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    margin-top: 10px;
+    transition: opacity 0.2s;
 }
 
 .get-rate-btn:hover {
-    background-color: #d1b584;
+    opacity: 0.9;
+}
+/* ========================================= */
+/* АДАПТИВНОСТЬ (MEDIA QUERIES)    */
+/* ========================================= */
+
+@media (max-width: 650px) {
+    .converter-wrapper {
+        height: auto; /* Авто-высота */
+        padding: 1.5rem; /* Уменьшаем отступы контейнера */
+    }
+
+    .converter-title {
+        font-size: 28px; /* Компактный заголовок */
+        margin-bottom: 15px;
+    }
+
+    /* --- ГЛАВНОЕ ИЗМЕНЕНИЕ: Оставляем всё в одну строку --- */
+    .converter-row {
+        flex-direction: row; /* Оставляем ряд! */
+        align-items: flex-start;
+        align-items: center;
+        gap: 8px; /* Маленький зазор между элементами */
+    }
+
+    /* Сжимаем поля выбора валют */
+    .select-container {
+        padding: 0 5px; /* Убираем лишние внутренние отступы */
+        height: 45px; /* Чуть ниже высота */
+    }
+    
+    .select-container select {
+        font-size: 0.95rem; /* Чуть меньше шрифт */
+        padding-right: 25px; /* Меньше отступ справа */
+    }
+
+    /* Двигаем стрелочку ближе, так как места мало */
+    .custom-arrow {
+        right: 40px; 
+        width: 10px;
+    }
+
+    /* Двигаем флаг ближе */
+    .flag-container {
+        width: 28px;
+        margin-left: 2px;
+    }
+
+    /* --- УМЕНЬШАЕМ КНОПКУ СВАПА --- */
+    .swap-container {
+        margin-top: 24px; /* Подгоняем под высоту лейблов */
+        flex-shrink: 0; /* Запрещаем кнопке сжиматься */
+    }
+
+    .swap-btn {
+        width: 45px; /* Маленькая квадратная кнопка */
+        height: 45px;
+        border-radius: 8px;
+        /* Убираем поворот, так как элементы в ряд */
+        transform: rotate(0deg); 
+    }
+
+    .swap-btn img {
+        width: 20px; /* Уменьшаем иконку */
+    }
+    
+    /* Уменьшаем лейблы FROM/TO */
+    label {
+        font-size: 12px;
+        margin-bottom: 6px;
+        text-align: left; /* Центрируем надписи над блоками */
+    }
+
+    /* Кнопка получения курса */
+    .get-rate-btn {
+        height: 50px;
+        font-size: 1rem;
+    }
 }
 
-@media (max-width: 500px) {
-    body {
+/* Для совсем узких экранов (iPhone 5/SE - 320px) */
+@media (max-width: 350px) {
+    .converter-wrapper {
         padding: 1rem;
     }
-    .converter-wrapper {
-        padding: 2rem 1.5rem;
-    }
-    .converter-title {
-        font-size: 1.5rem;
-        margin-bottom: 1.5rem;
-    }
+    
     .converter-row {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 1rem;
+        gap: 5px;
     }
-    .currency-group {
-        flex-basis: auto; 
+
+    .select-container {
+        padding: 0 2px;
     }
-    .swap-btn {
-        align-self: center;
-        transform: rotate(90deg);
+
+    /* Скрываем слово (USD/EUR) частично, если не влезает, или уменьшаем шрифт */
+    .select-container select {
+        font-size: 0.85rem;
+        font-weight: 800;
     }
 }

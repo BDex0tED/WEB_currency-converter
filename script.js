@@ -3,9 +3,11 @@ const countryCodesForFlag = {
     "EUR": "eu",
     "GBP": "gb",
     "KGS": "kg",
-    "JPY": "jp"
+    "JPY": "jp",
+    "UZS": "uz",
+    "INR": "in"
 };
- 
+
 const fromCurrencySelect = document.getElementById('from-currency');
 const toCurrencySelect = document.getElementById('to-currency');
 const fromFlagImg = document.getElementById('from-flag');
@@ -13,12 +15,11 @@ const toFlagImg = document.getElementById('to-flag');
 const swapButton = document.getElementById('swap-btn');
 const amountInput = document.getElementById('amount');
 const exchangeRateDisplay = document.getElementById('exchange-rate');
-const getRateButton = document.querySelector('.get-rate-btn');
 const form = document.querySelector('.converter-form');
 
-
+// Функция обновления флага
 function updateFlag(selectElement, imgElement) {
-    const currency = selectElement.value; 
+    const currency = selectElement.value;
     const countryCode = countryCodesForFlag[currency];
     if (countryCode) {
         imgElement.src = `https://flagcdn.com/w40/${countryCode}.png`;
@@ -26,6 +27,7 @@ function updateFlag(selectElement, imgElement) {
     }
 }
 
+// Функция смены валют местами
 function swapCurrencies() {
     const tempCurrency = fromCurrencySelect.value;
     fromCurrencySelect.value = toCurrencySelect.value;
@@ -34,7 +36,8 @@ function swapCurrencies() {
     updateFlag(fromCurrencySelect, fromFlagImg);
     updateFlag(toCurrencySelect, toFlagImg);
 
-    getExchangeRate();
+    // Запрашиваем курс после свапа
+    getExchangeRate(); 
 }
 
 const countryCodesForAPI = {
@@ -42,61 +45,63 @@ const countryCodesForAPI = {
     "EUR": "eur",
     "GBP": "gbp",
     "KGS": "kgs",
-    "JPY": "jpy"
+    "JPY": "jpy",
+    "UZS": "uzs",
+    "INR": "inr"
 };
 
-
+// Получение курса валют
 async function getExchangeRate() {
-    const amount = amountInput.value || 1;
-    const fromCurrency = countryCodesForAPI[fromCurrencySelect.value]; 
-    const toCurrency = countryCodesForAPI[toCurrencySelect.value]; 
+    // Если поле пустое, можно подставить 1 или выдать ошибку
+    const amount = amountInput.value === "" ? 1 : amountInput.value; 
+    const fromCurrency = countryCodesForAPI[fromCurrencySelect.value];
+    const toCurrency = countryCodesForAPI[toCurrencySelect.value];
 
-    exchangeRateDisplay.textContent = 'Loading...';
+    exchangeRateDisplay.textContent = 'Getting exchange rate...';
 
     const url = `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${fromCurrency}.json`;
 
     try {
         const response = await fetch(url);
-        if (!response.ok) {
-            throw new Error('Network error. Could not fetch rates.');
-        }
+        if (!response.ok) throw new Error('Network response was not ok');
         
         const data = await response.json();
-        console.log(data);
-
-
         const rate = data[fromCurrency][toCurrency];
 
         if (!rate) {
-            exchangeRateDisplay.textContent = 'Rate not available.';
+            exchangeRateDisplay.textContent = 'Exchange rate not found';
             return;
         }
 
-        const total = (amount * rate).toFixed(3); 
-
-        exchangeRateDisplay.textContent = 
-            `${amount} ${fromCurrency.toUpperCase()} = ${total} ${toCurrency.toUpperCase()}`;
+        const total = (amount * rate).toFixed(3);
+        // Формат вывода: "1 USD = 89.293 INR"
+        exchangeRateDisplay.textContent = `${amount} ${fromCurrencySelect.value} = ${total} ${toCurrencySelect.value}`;
 
     } catch (error) {
-        console.error('Fetch error:', error);
-        exchangeRateDisplay.textContent = 'Error fetching rate.';
+        console.error('Error:', error);
+        exchangeRateDisplay.textContent = 'Something went wrong';
     }
 }
 
-
-
+// Слушатели событий
 swapButton.addEventListener('click', swapCurrencies);
 
 fromCurrencySelect.addEventListener('change', () => {
     updateFlag(fromCurrencySelect, fromFlagImg);
+    getExchangeRate();
 });
 
 toCurrencySelect.addEventListener('change', () => {
     updateFlag(toCurrencySelect, toFlagImg);
-});
-
-form.addEventListener('submit', (e) => {
-    e.preventDefault(); 
     getExchangeRate();
 });
 
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    getExchangeRate();
+});
+
+window.addEventListener('load', () => {
+    updateFlag(fromCurrencySelect, fromFlagImg);
+    updateFlag(toCurrencySelect, toFlagImg);
+});
